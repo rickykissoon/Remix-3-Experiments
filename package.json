@@ -1,0 +1,23 @@
+{
+  "name": "remix-3",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "esbuild src/app.tsx --bundle --format=esm --sourcemap --target=es2020 --outfile=public/dist/app.js --jsx=automatic --jsx-import-source=@remix-run/dom",
+    "start": "node server.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "esbuild": "^0.25.11",
+    "playwright": "^1.56.1"
+  },
+  "dependencies": {
+    "@remix-run/dom": "^0.0.0-experimental-remix-jam.1",
+    "@remix-run/events": "^0.0.0-experimental-remix-jam.1",
+    "@remix-run/node-fetch-server": "^0.10.0"
+  }
+}
