@@ -1210,7 +1210,7 @@ function jsxAdapter(type, props, key) {
 
 // src/app.tsx
 function App() {
-  return () => /* @__PURE__ */ jsx("main", { style: { display: "grid", placeItems: "center", height: "100vh", gap: 16 }, children: /* @__PURE__ */ jsx("h1", { children: "Remix 3 Minimal" }) });
+  return () => /* @__PURE__ */ jsx("main", { style: { display: "grid", placeItems: "center", gap: 16 }, children: /* @__PURE__ */ jsx("h1", { children: "Remix 3 Minimal" }) });
 }
 var mount = document.getElementById("app");
 createRoot(mount).render(/* @__PURE__ */ jsx(App, {}));

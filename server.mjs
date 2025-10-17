@@ -17,7 +17,11 @@ const html = (body) => new Response(`
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <link rel="stylesheet" href="/styles.css" />
     </head>
-    <body>${body}</body>
+    <body>
+      <div id="app"></div>
+        ${body}
+      <script type="module" src="/dist/app.js"></script>
+    <body>
   </html>
 `, { headers: { "Content-Type": "text/html; charset=utf-8" }});
 

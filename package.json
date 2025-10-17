@@ -4,8 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "esbuild src/app.tsx --bundle --format=esm --sourcemap --target=es2020 --outfile=public/dist/app.js --jsx=automatic --jsx-import-source=@remix-run/dom",
-    "start": "node server.mjs"
+    "build": "esbuild src/app.tsx --bundle --format=esm --target=es2020 --sourcemap --jsx=automatic --jsx-import-source=@remix-run/dom --outfile=public/dist/app.js",
+    "start": "node server.mjs",
+    "dev": "npm run build && node server.mjs"
   },
   "keywords": [],
   "author": "",
