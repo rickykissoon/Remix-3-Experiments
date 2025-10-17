@@ -34,6 +34,8 @@ async function handleRequest(request) {
         <nav style="display:flex;gap:12px">
           <a href="/about">About</a>
           <a href="/contact">Contact</a>
+          <a href="/js-demo">JS Demo</a>
+          <a href="/server-compute">Server Compute</a>
         </nav>
         <p>Welcome to the Remix-3-style server.</p>
       </main>
@@ -67,6 +69,70 @@ async function handleRequest(request) {
       a { color: inherit; text-decoration: underline; }
       h1 { letter-spacing: .3px; }
     `);
+  }
+
+  // returns js and execute client side
+  if (pathname === "/js-demo") {
+    return new Response(`<!doctype html>
+      <html>
+        <head><meta charset="utf-8" /><title>JS Demo</title></head>
+        <body>
+          <h1>JS Demo</h1>
+          <div id="out"></div>
+          <script type="module" src="/runtime.js"></script>
+        </body>
+      </html>
+    `, {
+      headers: { "Content-Type": "text/html; charset=utf-8" }
+    });
+  }
+
+  if (pathname === "/runtime.js") {
+    const code = `
+      // ESM run in the browser
+      const el = document.getElementById('out');
+      el.textContent = "Hello from /runtime.js @ " + new Date().toLocaleTimeString();
+      // You can also import from another route:
+      import('/utils.js').then(m => console.log('square(5)=', m.square(5)));
+    `;
+    return new Response(code, {
+      headers: {
+        "Content-Type": "application/javascript",
+        "Cache-Control": "no-store",
+      },
+    });
+  }
+
+  if (pathname === "/utils.js") {
+    return new Response(`export const square = (n) => n * n;`, {
+      headers: { "Content-Type": "application/javascript" },
+    });
+  }
+
+  // run js server side and return html/json
+  if (pathname === "/server-compute") {
+    const val = Array.from({ length: 5 }, () => Math.random()).map(n => n.toFixed(3)).join(", ");
+    return new Response(`<!doctype html>
+      <html>
+        <body>
+          <h1>Server Side JS</h1>
+          <p>Random: ${val}</p>
+          <p>
+            <a href="/">Back</a>
+          </p>
+        </body>
+      </html>
+    `, {
+      headers: { "Content-Type": "text/html; charset=utf-8" }
+    });
+  }
+
+  if (pathname === "/api/time") {
+    return new Response(JSON.stringify({
+      now: new Date().toISOString()
+    }), {
+      headers: { "Content-Type": "application/json" }
+    });
   }
 
   const abs = path.normalize(path.join(PUBLIC_DIR, pathname));
